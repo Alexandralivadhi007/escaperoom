@@ -5,7 +5,8 @@ public class Levels {
 
     private ArrayList<String> levels = new ArrayList<>();
     private Scanner input = new Scanner(System.in);
-    private PlayerTracking playerTracking = new PlayerTracking(); // Natasha    
+    private PlayerTracking playerTracking = new PlayerTracking(); // Natasha
+    private intro intro = new intro();
 
     // Create and store all game levels
     public Levels() {
@@ -19,6 +20,9 @@ public class Levels {
     // Start the game
     public void startGame() {
         System.out.println("Welcome to the Treasure Hunt Escape Room!");
+        System.out.println("Your goal is to solve riddles and answer questions to unlock each level.");
+        System.out.println("Each correct answer brings you a step closer to the final treasure.");
+        System.out.println("Good Luck Player!!!!");
         playLevel(0);
     }
 
@@ -28,24 +32,18 @@ public class Levels {
         // Base case
         if (levelIndex >= levels.size()) {
             System.out.println("Congratulations! You completed all the levels!");
+            playerTracking.showPlayerProgress(); // Natasha
             return;
         }
 
         System.out.println("Level " + (levelIndex + 1));
         System.out.println(levels.get(levelIndex));
 
-        // Temporary answer checking until Julia's code is added
-        System.out.println("Did you solve the puzzle? (yes/no)");
-        String answer = input.nextLine();
-
-        while (!answer.equalsIgnoreCase("yes")) {
-            System.out.println("Solve the puzzle to continue!");
-            answer = input.nextLine();
-        }
+        intro.askRiddle(levelIndex + 1, input);
 
         System.out.println("Level unlocked!");
 
-        // Natasha's player tracking code will go here
+        // Natasha's player tracking and final treasure challenge
         if (levelIndex == levels.size() - 1) {
             playerTracking.finalTreasureChallenge(input);
         }
