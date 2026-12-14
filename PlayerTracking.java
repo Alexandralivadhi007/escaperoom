@@ -1,4 +1,6 @@
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Queue;
 import java.util.Scanner;
 import java.util.Stack;
 
@@ -12,6 +14,9 @@ public class PlayerTracking {
     private ArrayList<String> collectedClues = new ArrayList<>();
     private ArrayList<String> levelClues = new ArrayList<>();
 
+    // Queue of hints for the final treasure challenge. Hints are given out first-in, first-out: one hint is removed from the front of the queue after each wrong chest code.
+    private Queue<String> treasureHints = new ArrayDeque<>();
+
     public PlayerTracking() {
         // One clue is collected in each of the first four levels.
         // The numbers on the clues make the code for the final challenge.
@@ -19,6 +24,12 @@ public class PlayerTracking {
         levelClues.add("Old Map - marked with 3");
         levelClues.add("Silver Coin - stamped with 9");
         levelClues.add("Golden Key - engraved with 1");
+
+        // Hints enter the queue in order, from least to most helpful.
+        treasureHints.offer("Use the clue numbers in the order you collected them.");
+        treasureHints.offer("The Brass Key was first, so the code starts with 7.");
+        treasureHints.offer("The Golden Key was last, so the code ends with 1.");
+        treasureHints.offer("The middle digits are 3 and 9, from the Old Map and Silver Coin.");
     }
 
     // Track previously visited levels with a Stack, and track completed levels and collected clues with ArrayLists.
@@ -39,7 +50,17 @@ public class PlayerTracking {
         System.out.println();
     }
 
-    // Final treasure challenge. The player must enter the 4-digit code made from the numbers on the collected clues, in the order the clues were collected.
+    // Check the treasure chest code. Kept as its own method so it can be unit tested without playing through the whole game.
+    public boolean isTreasureCodeCorrect(String code) {
+        return code != null && code.trim().equals("7391");
+    }
+
+    // Remove and return the next hint from the front of the queue, or null when no hints are left.
+    public String nextTreasureHint() {
+        return treasureHints.poll();
+    }
+
+    // Final treasure challenge. The player must enter the 4-digit code made from the numbers on the collected clues, in the order the clues were collected. Each wrong code gives the next hint from the hint queue.
     public void finalTreasureChallenge(Scanner input) {
         System.out.println("Final Treasure Challenge!");
         System.out.println("The treasure chest is locked with a 4-digit code.");
@@ -47,8 +68,12 @@ public class PlayerTracking {
         System.out.print("Enter the 4-digit code: ");
         String code = input.nextLine().trim();
 
-        while (!code.equals("7391")) {
+        while (!isTreasureCodeCorrect(code)) {
             System.out.println("That code did not open the chest. Check your clues and try again.");
+            String hint = nextTreasureHint();
+            if (hint != null) {
+                System.out.println("Hint: " + hint);
+            }
             System.out.print("Enter the 4-digit code: ");
             code = input.nextLine().trim();
         }
@@ -57,7 +82,8 @@ public class PlayerTracking {
         showTreasureOpening();
     }
 
-    // Animated treasure chest opening with colored confetti. The same 9 lines are redrawn for every frame, so the chest stays in one place while the lid opens and confetti pops out.
+    // Animated treasure chest opening with colored confetti.
+    // The same 9 lines are redrawn for every frame, so the chest stays in one place while the lid opens and confetti pops out.
     public void showTreasureOpening() {
         String[][] confetti = {
             {"", "                *", ""},
@@ -167,5 +193,9 @@ public class PlayerTracking {
 
     public ArrayList<String> getCollectedClues() {
         return collectedClues;
+    }
+
+    public Queue<String> getTreasureHints() {
+        return treasureHints;
     }
 }
