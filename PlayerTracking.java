@@ -46,10 +46,7 @@ public class PlayerTracking {
     public void finalTreasureChallenge(Scanner input) {
         System.out.println("Final Treasure Challenge!");
         System.out.println("The treasure chest is locked with a 4-digit code.");
-        System.out.println("Use the numbers on your collected clues, in the order you found them:");
-        for (String clue : collectedClues) {
-            System.out.println("- " + clue);
-        }
+        System.out.println("Look back in your collected clues and use the numbers shown on them, in the order you found them:");
         System.out.print("Enter the 4-digit code: ");
         String code = input.nextLine().trim();
 
