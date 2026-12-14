@@ -4,10 +4,7 @@ import java.util.Stack;
 
 // Natasha - Player Tracking & Treasure
 // This file works alongside Levels.java (Lexi) and intro.java (Julia).
-// Levels calls Julia's askRiddle() to unlock each level, then calls
-// these methods to track progress. Julia's five riddles match Lexi's
-// five rooms. After the last riddle in The Treasure Room, the
-// treasure chest challenge below runs.
+// Levels calls Julia's askRiddle() to unlock each level, then calls these methods to track progress. Julia's five riddles match Lexi's five rooms. After the last riddle in The Treasure Room, the treasure chest challenge below runs.
 public class PlayerTracking {
 
     private Stack<String> visitedLevels = new Stack<>();
@@ -24,8 +21,7 @@ public class PlayerTracking {
         levelClues.add("Golden Key - engraved with 1");
     }
 
-    // Track previously visited levels with a Stack, and track
-    // completed levels and collected clues with ArrayLists.
+    // Track previously visited levels with a Stack, and track completed levels and collected clues with ArrayLists.
     public void trackPlayerProgress(String levelName, int levelIndex) {
         visitedLevels.push(levelName);
         completedLevels.add(levelName);
@@ -43,9 +39,7 @@ public class PlayerTracking {
         System.out.println();
     }
 
-    // Final treasure challenge. The player must enter the 4-digit code
-    // made from the numbers on the collected clues, in the order the
-    // clues were collected.
+    // Final treasure challenge. The player must enter the 4-digit code made from the numbers on the collected clues, in the order the clues were collected.
     public void finalTreasureChallenge(Scanner input) {
         System.out.println("Final Treasure Challenge!");
         System.out.println("The treasure chest is locked with a 4-digit code.");
@@ -63,9 +57,7 @@ public class PlayerTracking {
         showTreasureOpening();
     }
 
-    // Animated treasure chest opening with colored confetti.
-    // The same 9 lines are redrawn for every frame, so the chest
-    // stays in one place while the lid opens and confetti pops out.
+    // Animated treasure chest opening with colored confetti. The same 9 lines are redrawn for every frame, so the chest stays in one place while the lid opens and confetti pops out.
     public void showTreasureOpening() {
         String[][] confetti = {
             {"", "                *", ""},
@@ -120,9 +112,7 @@ public class PlayerTracking {
         System.out.println();
     }
 
-    // Draw one frame. For every frame after the first, move the
-    // cursor back up 9 lines and erase each line before redrawing,
-    // so the animation plays in place instead of scrolling.
+    // Draw one frame. For every frame after the first, move the cursor back up 9 lines and erase each line before redrawing, so the animation plays in place instead of scrolling.
     private void drawFrame(String[] frame, boolean redraw) {
         if (redraw) {
             System.out.print("\u001B[9A");
@@ -133,8 +123,7 @@ public class PlayerTracking {
         System.out.flush();
     }
 
-    // Give each confetti piece (*, ., +) the next color in the list:
-    // red, yellow, green, cyan, magenta. \u001B[0m resets the color.
+    // Give each confetti piece (*, ., +) the next color in the list: red, yellow, green, cyan, magenta. \u001B[0m resets the color.
     private String colorConfetti(String line) {
         String[] colors = {
             "\u001B[31m", "\u001B[33m", "\u001B[32m",
