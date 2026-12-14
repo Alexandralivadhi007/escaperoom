@@ -3,8 +3,7 @@ import java.util.Scanner;
 import java.util.Stack;
 
 // Player Tracking & Treasure
-// This file works alongside Levels.java. Levels calls these methods
-// after each level is unlocked, so the game runs as one program.
+// This file works alongside Levels.java. Levels calls these methods after each level is unlocked, so the game runs as one program.
 public class PlayerTracking {
 
     private Stack<String> visitedLevels = new Stack<>();
@@ -13,16 +12,14 @@ public class PlayerTracking {
     private ArrayList<String> levelClues = new ArrayList<>();
 
     public PlayerTracking() {
-        // One clue is collected in each of the first four levels.
-        // The numbers on the clues make the code for the final challenge.
+        // One clue is collected in each of the first four levels. The numbers on the clues make the code for the final challenge.
         levelClues.add("Brass Key - engraved with 7");
         levelClues.add("Old Map - marked with 3");
         levelClues.add("Silver Coin - stamped with 9");
         levelClues.add("Golden Key - engraved with 1");
     }
 
-    // Track previously visited levels with a Stack, and track
-    // completed levels and collected clues with ArrayLists.
+    // Track previously visited levels with a Stack, and track completed levels and collected clues with ArrayLists.
     public void trackPlayerProgress(String levelName, int levelIndex) {
         visitedLevels.push(levelName);
         completedLevels.add(levelName);
@@ -40,9 +37,7 @@ public class PlayerTracking {
         System.out.println();
     }
 
-    // Final treasure challenge. The player must enter the 4-digit code
-    // made from the numbers on the collected clues, in the order the
-    // clues were collected.
+    // Final treasure challenge. The player must enter the 4-digit code made from the numbers on the collected clues, in the order the clues were collected.
     public void finalTreasureChallenge(Scanner input) {
         System.out.println("Final Treasure Challenge!");
         System.out.println("The treasure chest is locked with a 4-digit code.");
