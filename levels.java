@@ -5,6 +5,7 @@ public class Levels {
 
     private ArrayList<String> levels = new ArrayList<>();
     private Scanner input = new Scanner(System.in);
+    private PlayerTracking playerTracking = new PlayerTracking(); // Natasha    
 
     // Create and store all game levels
     public Levels() {
@@ -45,6 +46,10 @@ public class Levels {
         System.out.println("Level unlocked!");
 
         // Natasha's player tracking code will go here
+        if (levelIndex == levels.size() - 1) {
+            playerTracking.finalTreasureChallenge(input);
+        }
+        playerTracking.trackPlayerProgress(levels.get(levelIndex), levelIndex);
 
         // Recursive call to the next level
         playLevel(levelIndex + 1);
